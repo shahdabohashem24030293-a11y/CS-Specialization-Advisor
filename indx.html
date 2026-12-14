@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS Path — Interactive CS Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --c: #2F5BFF;
+      --bg: #060913;
+      --elev: #0D1324;
+      --card: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.15);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    html[lang="ar"] { --font: 'Cairo', system-ui, sans-serif; }
+    html[data-theme="light"] {
+      --bg: #F5F7FB; --elev: #FFFFFF; --card: rgba(255, 255, 255, 0.9);
+      --border: rgba(15, 23, 42, 0.1); --text: #0F172A; --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent),
+        linear-gradient(to right, rgba(148,163,184,.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,163,184,.04) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    .wrap { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.1rem; }
+    .brand i {
+      width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--c), #9333ea); color: #fff; font-style: normal;
+    }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; font-size: .9rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-acts { display: flex; gap: .5rem; }
+    .pill-btn {
+      height: 36px; padding-inline: .8rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-weight: 700; font-size: .82rem; cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--c); }
+
+    /* Hero */
+    .hero { padding: 3.5rem 0 2.2rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2rem; align-items: center; }
+    .tag-eyebrow {
+      display: inline-block; font-family: var(--mono); font-size: .74rem; font-weight: 700;
+      padding: .3rem .75rem; border-radius: 999px; margin-bottom: .9rem;
+      background: color-mix(in srgb, var(--c) 14%, transparent);
+      color: color-mix(in srgb, var(--c) 82%, var(--text));
+      border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+    }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.12; font-weight: 800; margin-bottom: .9rem; }
+    .hero h1 span { background: linear-gradient(120deg, var(--c), #a855f7, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); max-width: 50ch; margin-bottom: 1.4rem; font-size: 1rem; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.3rem;
+      border-radius: 12px; border: none; background: var(--c); color: #fff; font-weight: 700;
+      cursor: pointer; box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--c) 55%, transparent);
+    }
+
+    /* Interactive Quiz Box */
+    .quiz-box {
+      background: var(--card); border: 1px solid color-mix(in srgb, var(--c) 32%, var(--border));
+      border-radius: 18px; padding: 1.25rem; backdrop-filter: blur(12px);
+    }
+    .quiz-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-bottom: .75rem; }
+    .quiz-q { font-weight: 800; font-size: 1.02rem; margin-bottom: .8rem; }
+    .quiz-opts { display: grid; gap: .45rem; }
+    .quiz-opt {
+      text-align: start; padding: .62rem .85rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--elev); color: var(--text); font-size: .85rem; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; transition: .15s;
+    }
+    .quiz-opt:hover { border-color: var(--c); transform: translateX(3px); }
+
+    /* Specializations Grid (Appears ONCE) */
+    section { padding: 2.2rem 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
+    .sec-head h2 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); font-weight: 800; }
+    .sec-head p { color: var(--muted); font-size: .92rem; }
+    .filters { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .flt {
+      padding: .38rem .8rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: .78rem; font-weight: 700; cursor: pointer;
+    }
+    .flt.on { border-color: var(--c); color: var(--text); background: color-mix(in srgb, var(--c) 15%, var(--card)); }
+
+    .grid-8 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1.6rem; }
+    .chip {
+      position: relative; text-align: start; padding: 1rem; border-radius: 15px; cursor: pointer;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      display: flex; flex-direction: column; gap: .45rem; overflow: hidden; transition: .2s;
+    }
+    .chip:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--tc) 65%, var(--border)); }
+    .chip[aria-pressed="true"] {
+      border-color: var(--tc);
+      background: color-mix(in srgb, var(--tc) 12%, var(--elev));
+      box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--tc) 50%, transparent);
+    }
+    .chip-top { display: flex; justify-content: space-between; align-items: center; }
+    .chip-ico {
+      width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+      background: color-mix(in srgb, var(--tc) 18%, transparent); color: var(--tc); font-size: 1.05rem;
+    }
+    .chip-lv { font-size: .68rem; font-weight: 700; padding: .16rem .5rem; border-radius: 999px; background: var(--elev); color: var(--muted); border: 1px solid var(--border); }
+    .chip h3 { font-size: .94rem; font-weight: 700; }
+    .chip p { font-size: .78rem; color: var(--muted); line-height: 1.4; }
+
+    /* Compact Roadmap Box */
+    .road {
+      background: var(--card); border: 1px solid color-mix(in srgb, var(--c) 35%, var(--border));
+      border-radius: 20px; padding: clamp(1.2rem, 2.5vw, 2rem); position: relative; overflow: hidden;
+    }
+    .road::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--c), #a855f7); }
+    .road-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.15rem; }
+    .road-head h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: .2rem; }
+    .road-head p { color: var(--muted); font-size: .92rem; }
+    .prog {
+      min-width: 240px; background: var(--elev); border: 1px solid var(--border);
+      border-radius: 13px; padding: .8rem 1rem;
+    }
+    .prog-top { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 700; margin-bottom: .45rem; }
+    .pbar { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; margin-bottom: .4rem; }
+    .pbar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--c), #22d3ee); transition: .3s; }
+    .prog-foot { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); }
+
+    .meta-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.5rem;
+    }
+    .meta-box { background: var(--elev); border: 1px solid var(--border); border-radius: 12px; padding: .8rem .95rem; }
+    .meta-box b { display: block; font-size: .72rem; text-transform: uppercase; color: color-mix(in srgb, var(--c) 80%, var(--muted)); margin-bottom: .3rem; }
+    .meta-box span { font-size: .82rem; color: var(--muted); }
+
+    .steps { list-style: none; display: grid; gap: .8rem; padding-inline-start: 2rem; position: relative; margin-bottom: 1.6rem; }
+    .steps::before { content: ""; position: absolute; inset-block: 12px; inset-inline-start: 12px; width: 2px; background: linear-gradient(to bottom, var(--c), var(--border)); }
+    .step { position: relative; background: var(--elev); border: 1px solid var(--border); border-radius: 13px; padding: 1rem 1.1rem; }
+    .step.done { border-color: rgba(16,185,129,.5); background: color-mix(in srgb, #10b981 6%, var(--elev)); }
+    .step-n {
+      position: absolute; inset-inline-start: -2rem; top: 1rem; width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center; font-family: var(--mono); font-size: .74rem; font-weight: 700;
+      background: var(--bg); border: 2px solid var(--c);
+    }
+    .step.done .step-n { background: #10b981; border-color: #10b981; color: #fff; }
+    .step-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .25rem; }
+    .step-top h3 { font-size: 1rem; font-weight: 700; }
+    .chk { display: inline-flex; align-items: center; gap: .35rem; font-size: .76rem; font-weight: 700; cursor: pointer; }
+    .chk input { accent-color: #10b981; }
+    .step-d { font-size: .84rem; color: var(--muted); margin-bottom: .65rem; }
+    .topic {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+      padding: .5rem .75rem; border-radius: 9px; background: var(--card); border: 1px solid var(--border); margin-top: .4rem;
+    }
+    .topic b { font-size: .84rem; font-weight: 600; }
+    .yt-wrap { display: flex; gap: .35rem; }
+    .yt {
+      font-size: .73rem; font-weight: 700; padding: .24rem .6rem; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--elev);
+    }
+    .yt:hover { border-color: #ef4444; color: #ef4444; }
+
+    .certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    .cert {
+      padding: .85rem 1rem; border-radius: 12px; background: var(--elev); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; gap: .5rem;
+    }
+    .cert:hover { border-color: var(--c); }
+    .cert b { font-size: .88rem; display: block; }
+    .cert small { font-size: .76rem; color: var(--muted); }
+    .cert span { font-size: .75rem; font-weight: 700; color: color-mix(in srgb, var(--c) 85%, var(--text)); }
+
+    /* Compact FAQ */
+    .faq { display: grid; gap: .6rem; }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: .85rem 1.1rem; }
+    .faq summary { font-weight: 700; font-size: .94rem; cursor: pointer; }
+    .faq p { margin-top: .5rem; font-size: .86rem; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--border); padding: 1.4rem 0; font-size: .8rem; color: var(--muted); text-align: center; }
+
+    /* SINGLE Floating Ask AI Button — Strictly on the LEFT */
+    .ai-fab {
+      position: fixed; left: 20px; right: auto; bottom: 20px; z-index: 80;
+      height: 48px; padding-inline: 1rem; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, var(--c), #7c3aed); color: #fff;
+      font-weight: 700; font-size: .86rem; display: inline-flex; align-items: center; gap: .5rem;
+      cursor: pointer; box-shadow: 0 12px 28px -6px color-mix(in srgb, #7c3aed 65%, transparent);
+    }
+    .ai-fab:hover { transform: translateY(-2px); }
+
+    .ai-panel {
+      position: fixed; left: 20px; right: auto; bottom: 78px; z-index: 85;
+      width: min(390px, calc(100vw - 2rem)); height: min(520px, calc(100vh - 6.5rem));
+      background: var(--elev); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 24px 60px -12px rgba(0,0,0,.7); display: none; flex-direction: column; overflow: hidden;
+    }
+    .ai-panel.open { display: flex; }
+    .ai-head {
+      padding: .8rem 1rem; border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--c) 18%, var(--elev)), color-mix(in srgb, #7c3aed 14%, var(--elev)));
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ai-head b { font-size: .9rem; display: block; }
+    .ai-head small { font-size: .72rem; color: var(--muted); }
+    .ai-btns { display: flex; gap: .3rem; }
+    .mini-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer; display: grid; place-items: center;
+    }
+    .ai-cfg {
+      display: none; flex-direction: column; gap: .45rem; padding: .8rem 1rem;
+      background: var(--card); border-bottom: 1px solid var(--border); font-size: .76rem;
+    }
+    .ai-cfg.open { display: flex; }
+    .ai-cfg input, .ai-cfg select {
+      padding: .45rem .6rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--elev); color: var(--text); font-size: .78rem;
+    }
+    .ai-msgs { flex: 1; overflow-y: auto; padding: .85rem; display: flex; flex-direction: column; gap: .6rem; }
+    .msg { max-width: 88%; padding: .6rem .8rem; border-radius: 12px; font-size: .83rem; line-height: 1.5; word-wrap: break-word; }
+    .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
+    .msg.user { align-self: flex-end; background: var(--c); color: #fff; }
+    .ai-chips { display: flex; gap: .35rem; overflow-x: auto; padding: .4rem .8rem; border-top: 1px solid var(--border); }
+    .ai-chips::-webkit-scrollbar { height: 0; }
+    .ai-chip {
+      white-space: nowrap; font-size: .72rem; font-weight: 600; padding: .26rem .6rem;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer;
+    }
+    .ai-form { display: flex; gap: .45rem; padding: .65rem .8rem; border-top: 1px solid var(--border); }
+    .ai-form input {
+      flex: 1; padding: .52rem .75rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: .83rem; outline: none;
+    }
+    .ai-form button {
+      padding-inline: .85rem; border-radius: 10px; border: none; background: var(--c); color: #fff; font-weight: 700; cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .meta-strip, .certs { grid-template-columns: 1fr; }
+      .grid-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .grid-8 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap nav-in">
+      <a href="#top" class="brand"><i>&lt;/&gt;</i><span>CS Path</span></a>
+      <ul class="nav-links">
+        <li><a href="#top" data-t="Home">Home</a></li>
+        <li><a href="#explore" data-t="Specializations">Specializations</a></li>
+        <li><a href="#faq" data-t="FAQ">FAQ</a></li>
+      </ul>
+      <div class="nav-acts">
+        <button id="langBtn" class="pill-btn" type="button">العربية</button>
+        <button id="themeBtn" class="pill-btn" type="button">☀</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="top" class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="tag-eyebrow" data-t="// CS ROADMAP FOR STUDENTS">// CS ROADMAP FOR STUDENTS</span>
+          <h1><span data-t="Pick your track.">Pick your track.</span><br><span data-t="Build your future.">Build your future.</span></h1>
+          <p data-t="8 Computer Science tracks with ordered stages, free YouTube tutorials, and official certificates.">
+            8 Computer Science tracks with ordered stages, free YouTube tutorials, and official certificates.
+          </p>
+          <a href="#explore" class="btn-primary" data-t="Explore Tracks ↓">Explore Tracks ↓</a>
+        </div>
+        <div class="quiz-box" id="quizBox"></div>
+      </div>
+    </section>
+
+    <section id="explore">
+      <div class="sec-head">
+        <div>
+          <h2 data-t="Specializations">Specializations</h2>
+          <p data-t="Click any track to open its study roadmap below.">Click any track to open its study roadmap below.</p>
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+
+      <div class="grid-8" id="chips"></div>
+      <div class="road" id="road"></div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head"><h2 data-t="FAQ">FAQ</h2></div>
+      <div class="faq">
+        <details open>
+          <summary data-t="Do I need to finish the foundations first?">Do I need to finish the foundations first?</summary>
+          <p data-t="Yes. Programming, data structures, Git and Linux are Stage 1 of every specialization.">Yes. Programming, data structures, Git and Linux are Stage 1 of every specialization.</p>
+        </details>
+        <details>
+          <summary data-t="Are the courses free?">Are the courses free?</summary>
+          <p data-t="All course links open free YouTube searches in English and Arabic. Official certificates may have exam fees.">All course links open free YouTube searches in English and Arabic. Official certificates may have exam fees.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" data-t="CS Path • Free YouTube roadmaps & official certificate links">
+      CS Path • Free YouTube roadmaps & official certificate links
+    </div>
+  </footer>
+
+  <!-- SINGLE Ask AI Floating Button on the LEFT -->
+  <button id="aiFab" class="ai-fab" type="button">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+    <span>Ask AI</span>
+  </button>
+
+  <aside id="aiPanel" class="ai-panel" aria-label="Ask AI">
+    <div class="ai-head">
+      <div>
+        <b data-t="Gemini AI Mentor">Gemini AI Mentor</b>
+        <small id="aiCtx">Web Development</small>
+      </div>
+      <div class="ai-btns">
+        <button id="aiCfgBtn" class="mini-btn" type="button" title="API Settings">⚙</button>
+        <button id="aiClrBtn" class="mini-btn" type="button" title="Clear">↺</button>
+        <button id="aiClsBtn" class="mini-btn" type="button" title="Close">✕</button>
+      </div>
+    </div>
+
+    <div id="aiCfg" class="ai-cfg">
+      <label data-t="Google AI Studio API Key">Google AI Studio API Key</label>
+      <input id="keyIn" type="password" placeholder="AIzaSy..." />
+      <label data-t="Gemini Model">Gemini Model</label>
+      <select id="modelIn">
+        <option value="auto">Auto (Detect working free model)</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+        <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+      </select>
+      <div style="display:flex;gap:.4rem;align-items:center;margin-top:.2rem;">
+        <button id="saveKeyBtn" class="pill-btn" type="button" style="background:var(--c);color:#fff;border:none;" data-t="Save & Test Key">Save & Test Key</button>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--muted);" data-t="Get API Key ↗️">Get API Key ↗️</a>
+      </div>
+      <small id="keyStatus" style="color:var(--muted);"></small>
+    </div>
+
+    <div id="aiMsgs" class="ai-msgs"></div>
+    <div id="aiChips" class="ai-chips"></div>
+    <form id="aiForm" class="ai-form">
+      <input id="aiIn" type="text" autocomplete="off" placeholder="Ask about this track..." />
+      <button id="aiSend" type="submit">→</button>
+    </form>
+  </aside>
+
+  <script>
+    const TC = { web:'#2F5BFF', ai:'#6D4AE0', sec:'#0F9D75', data:'#C27A0E', mob:'#D6457F', cloud:'#0E8BA8', game:'#D9473D', emb:'#5E9A1E' };
+    const LV = [['Beginner','مبتدئ'],['Moderate','متوسط'],['Challenging','متقدم']];
+    const COMMON = {
+      t: ['Foundations for every track','الأساسيات لكل المسارات'],
+      d: ['Programming, data structures, Git & Linux.','البرمجة وهياكل البيانات وGit وLinux.'],
+      k: [
+        ['C++ or Python basics','أساسيات C++ أو Python','C++ Python programming basics'],
+        ['Data structures & algorithms','هياكل البيانات والخوارزميات','Data structures algorithms course'],
+        ['Git, GitHub & Linux CLI','Git وGitHub وسطر أوامر Linux','Git GitHub Linux command line']
+      ]
+    };
+
+    const TRACKS = [
+      { id:'web', lv:1, ico:'🌐', n:['Web Development','تطوير الويب'], d:['Full websites & web apps.','مواقع وتطبيقات ويب متكاملة.'],
+        tools:['HTML/CSS','JS','React','Node.js','SQL'], careers:['Front-end','Back-end','Full-stack'], proj:['Portfolio, E-commerce & REST API','موقع شخصي، متجر إلكتروني وREST API'],
+        st:[
+          ['HTML, CSS & Responsive','HTML وCSS والتصميم المتجاوب','Layout & responsive grids.','بناء وتنسيق الصفحات.',[['HTML & CSS Flexbox/Grid','HTML وCSS وFlexbox/Grid','HTML CSS Flexbox Grid']]],
+          ['JavaScript & React','JavaScript وReact','Interactive UI & state.','تفاعلية الواجهة والمكونات.',[['Modern JS & React','JS الحديثة وReact','JavaScript React full course']]],
+          ['Back-end & Databases','الـ Back-end وقواعد البيانات','APIs & SQL servers.','السيرفرات وقواعد البيانات.',[['Node.js, Express & SQL','Node.js وExpress وSQL','Node Express PostgreSQL']]]
+        ],
+        c:[['freeCodeCamp JS & Web','freeCodeCamp • Free','https://www.freecodecamp.org/learn'],['Meta Front-End','Meta / Coursera','https://www.coursera.org/professional-certificates/meta-front-end-developer'],['AWS Cloud Practitioner','AWS • Foundational','https://aws.amazon.com/certification/certified-cloud-practitioner/']]
+      },
+      { id:'ai', lv:3, ico:'🧠', n:['Artificial Intelligence','الذكاء الاصطناعي'], d:['Machine learning, deep learning & LLMs.','تعلم الآلة والتعلم العميق ونماذج اللغة.'],
+        tools:['Python','NumPy','Scikit-learn','PyTorch','LLMs'], careers:['ML Engineer','AI Engineer','NLP Engineer'], proj:['Price Predictor, CNN Classifier & RAG Bot','متنبئ أسعار، مصنف صور وشات بوت RAG'],
+        st:[
+          ['Math & Python for Data','الرياضيات وPython للبيانات','Linear algebra, stats & Pandas.','الجبر الخطي والإحصاء وPandas.',[['Math & NumPy/Pandas','الرياضيات وNumPy/Pandas','Linear algebra NumPy Pandas']]],
+          ['Machine Learning','تعلم الآلة','Classical ML algorithms.','الخوارزميات الكلاسيكية.',[['Scikit-learn ML Course','كورس تعلم الآلة بـ Scikit-learn','Scikit learn machine learning']]],
+          ['Deep Learning & LLMs','التعلم العميق ونماذج اللغة','PyTorch & Transformers.','الشبكات العصبية والـ Transformers.',[['PyTorch & Hugging Face','PyTorch ونماذج اللغة','PyTorch Transformers tutorial']]]
+        ],
+        c:[['Azure AI Fundamentals','Microsoft • Beginner','https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/'],['ML Specialization','DeepLearning.AI','https://www.deeplearning.ai/courses/'],['Google Cloud ML Engineer','Google Cloud','https://cloud.google.com/learn/certification/machine-learning-engineer']]
+      },
+      { id:'sec', lv:2, ico:'🛡️', n:['Cybersecurity','الأمن السيبراني'], d:['Protect networks & test defenses.','حماية الأنظمة واختبار الاختراق.'],
+        tools:['Kali Linux','Wireshark','Nmap','Burp Suite'], careers:['SOC Analyst','Penetration Tester','Security Eng'], proj:['Kali Lab, Packet Analysis & OWASP Audit','معمل Kali وتحليل الشبكة وفحص OWASP'],
+        st:[
+          ['Networking & Wireshark','الشبكات وWireshark','TCP/IP & traffic analysis.','فهم الشبكات وتحليل الحزم.',[['TCP/IP & Wireshark','TCP/IP وتحليل الشبكة','Networking TCP IP Wireshark']]],
+          ['Security & SOC','أساسيات الأمن والـ SOC','Threats, crypto & defense.','التهديدات والتشفير والمراقبة.',[['Cybersecurity & SIEM','الأمن السيبراني والـ SOC','Cybersecurity SOC SIEM course']]],
+          ['Ethical Hacking','الاختراق الأخلاقي','Nmap & OWASP Top 10.','فحص الثغرات وتأمين الويب.',[['Nmap & Burp Suite','Nmap وثغرات الويب','Ethical hacking OWASP Burp Suite']]]
+        ],
+        c:[['ISC2 CC','ISC2 • Entry-Level','https://www.isc2.org/certifications/cc'],['CompTIA Security+','CompTIA • Standard','https://www.comptia.org/certifications/security'],['INE eJPT','INE • Hands-on','https://security.ine.com/certifications/ejpt-certification/']]
+      },
+      { id:'data', lv:2, ico:'📊', n:['Data Science','علم البيانات'], d:['Analyze data & build dashboards.','تحليل البيانات وبناء لوحات المعلومات.'],
+        tools:['SQL','Excel','Python','Pandas','Power BI'], careers:['Data Analyst','BI Developer','Data Scientist'], proj:['Power BI Sales Dashboard & SQL Insights','داشبورد Power BI وتحليل SQL'],
+        st:[
+          ['Excel & SQL','Excel وSQL','Query & clean datasets.','استعلام وتنظيف البيانات.',[['SQL & Excel Analytics','تحليل البيانات بـ SQL وExcel','SQL Excel data analytics']]],
+          ['Python & Charts','Python والرسوم البيانية','Pandas, Matplotlib & Seaborn.','التحليل والتمثيل البياني.',[['Pandas & Visualization','Pandas والرسوم البيانية','Python Pandas Seaborn tutorial']]],
+          ['Power BI & Statistics','Power BI والإحصاء','Dashboards & A/B testing.','لوحات المعلومات واختبارات A/B.',[['Power BI Full Course','كورس Power BI كامل','Power BI full course']]]
+        ],
+        c:[['Google Data Analytics','Google • Beginner','https://grow.google/certificates/data-analytics/'],['Power BI Analyst (PL-300)','Microsoft • Associate','https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/'],['Azure Data Fundamentals','Microsoft','https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/']]
+      },
+      { id:'mob', lv:1, ico:'📱', n:['Mobile Apps','تطبيقات الموبايل'], d:['Android & iOS mobile apps.','تطبيقات الأندرويد وiOS.'],
+        tools:['Dart','Flutter','Kotlin','Swift','Firebase'], careers:['Flutter Dev','Android Dev','iOS Dev'], proj:['Habit Tracker & Chat App with Firebase','تطبيق عادات وتطبيق محادثة بـ Firebase'],
+        st:[
+          ['Dart or Kotlin','Dart أو Kotlin','OOP & mobile language.','لغة التطبيقات والـ OOP.',[['Dart & OOP Course','لغة Dart والـ OOP','Dart programming full course']]],
+          ['Flutter UI & State','واجهات Flutter وإدارة الحالة','Widgets, navigation & storage.','بناء الشاشات والتخزين المحلي.',[['Flutter Full Course','كورس Flutter شامل','Flutter full course']]],
+          ['APIs & Firebase','الـ APIs وFirebase','Auth, cloud DB & deploy.','ربط السيرفر والنشر.',[['Flutter REST API & Firebase','ربط API وFirebase','Flutter Firebase REST API']]]
+        ],
+        c:[['Meta Android Dev','Meta / Coursera','https://www.coursera.org/professional-certificates/meta-android-developer'],['Meta iOS Dev','Meta / Coursera','https://www.coursera.org/professional-certificates/meta-ios-developer'],['AWS Developer','AWS • Associate','https://aws.amazon.com/certification/certified-developer-associate/']]
+      },
+      { id:'cloud', lv:2, ico:'☁️', n:['Networks & Cloud','الشبكات والـ Cloud'], d:['Servers, Docker, AWS & DevOps.','السيرفرات وDocker وAWS والـ DevOps.'],
+        tools:['Linux','Docker','AWS','Kubernetes','CI/CD'], careers:['Cloud Engineer','DevOps Engineer','SysAdmin'], proj:['Nginx Server, Docker Stack & CI/CD','سيرفر Nginx وتطبيق Docker وCI/CD'],
+        st:[
+          ['Networking & Routing','الشبكات والـ Routing','TCP/IP, DNS & load balancing.','أساسيات الشبكات والـ DNS.',[['CCNA Networking Basics','أساسيات الشبكات CCNA','Computer networking CCNA']]],
+          ['Linux Administration','إدارة سيرفرات Linux','Bash, Nginx & firewalls.','السكربتات وإعداد السيرفرات.',[['Linux Admin & Bash','إدارة Linux وBash','Linux system administration course']]],
+          ['Docker, AWS & CI/CD','Docker وAWS وCI/CD','Containers & cloud deployment.','الحاويات والنشر السحابي.',[['Docker & AWS Cloud','Docker وخدمات AWS','Docker AWS DevOps course']]]
+        ],
+        c:[['CompTIA Network+','CompTIA','https://www.comptia.org/certifications/network'],['AWS Cloud Practitioner','AWS • Foundational','https://aws.amazon.com/certification/certified-cloud-practitioner/'],['Kubernetes CKA','CNCF • Advanced','https://www.cncf.io/certification/cka/']]
+      },
+      { id:'game', lv:2, ico:'🎮', n:['Game Development','تطوير الألعاب'], d:['2D & 3D games with engines.','ألعاب 2D و3D بمحركات الألعاب.'],
+        tools:['Unity','C#','Godot','Blender'], careers:['Unity Developer','Gameplay Dev','Game Designer'], proj:['2D Platformer & 3D Runner','لعبة منصات 2D ولعبة 3D'],
+        st:[
+          ['C# & OOP','C# والـ OOP','Core scripting for Unity.','لغة البرمجة لمحرك Unity.',[['C# for Beginners','برمجة C# للمبتدئين','C# full course beginners']]],
+          ['Unity or Godot','محرك Unity أو Godot','Scenes, physics & animation.','المشاهد والفيزياء والحركة.',[['Unity 2D & 3D Course','كورس Unity 2D و3D','Unity game development full course']]],
+          ['Game Math & Polish','رياضيات الألعاب والصوتيات','Vectors, collisions & UI.','المتجهات والتصادمات والواجهات.',[['Game Math & Vectors','رياضيات الألعاب والمتجهات','Math for game development']]]
+        ],
+        c:[['Unity Certified User','Unity • Entry-Level','https://unity.com/products/unity-certifications'],['Unity Associate Dev','Unity • Associate','https://unity.com/products/unity-certifications'],['C# Foundational','Microsoft & freeCodeCamp','https://www.freecodecamp.org/learn/foundational-c-sharp-with-microsoft/']]
+      },
+      { id:'emb', lv:3, ico:'🔌', n:['Embedded & IoT','الأنظمة المدمجة وIoT'], d:['Microcontrollers & smart hardware.','المتحكمات الدقيقة والأجهزة الذكية.'],
+        tools:['C / C++','Arduino','ESP32','STM32','MQTT'], careers:['Embedded Engineer','IoT Engineer','Firmware Dev'], proj:['ESP32 Smart Home & FreeRTOS Node','منزل ذكي بـ ESP32 ومشروع FreeRTOS'],
+        st:[
+          ['Embedded C & Circuits','لغة C والإلكترونيات','Pointers, bitwise & logic.','المؤشرات والدوائر الرقمية.',[['Embedded C & Electronics','لغة C والإلكترونيات','Embedded C programming electronics']]],
+          ['Arduino & ESP32','Arduino وESP32','GPIO, PWM, UART, SPI & I2C.','المنافذ وبروتوكولات الاتصال.',[['Arduino & ESP32 Course','كورس Arduino وESP32','Arduino ESP32 full course']]],
+          ['IoT & FreeRTOS','إنترنت الأشياء وFreeRTOS','MQTT cloud & real-time OS.','ربط السحابة والأنظمة اللحظية.',[['MQTT & FreeRTOS Intro','MQTT ومقدمة FreeRTOS','ESP32 MQTT FreeRTOS tutorial']]]
+        ],
+        c:[['Arduino Certification','Arduino • Entry-Level','https://certifications.arduino.cc/'],['Cisco Intro to IoT','Cisco NetAcad • Free','https://www.netacad.com/courses/iot'],['AWS Cloud Practitioner','AWS • Cloud IoT','https://aws.amazon.com/certification/certified-cloud-practitioner/']]
+      }
+    ];
+
+    const AR = {
+      'Home':'الرئيسية','Specializations':'التخصصات','FAQ':'الأسئلة الشائعة',
+      '// CS ROADMAP FOR STUDENTS':'// خريطة طريق لطلاب الحاسبات',
+      'Pick your track.':'اختر مسارك.','Build your future.':'وابنِ مستقبلك.',
+      '8 Computer Science tracks with ordered stages, free YouTube tutorials, and official certificates.':'٨ تخصصات في علوم الحاسب بمراحل مرتبة، كورسات يوتيوب مجانية، وشهادات رسمية.',
+      'Explore Tracks ↓':'استكشف التخصصات ↓',
+      'Click any track to open its study roadmap below.':'اضغط على أي تخصص لفتح خطة دراسته بالأسفل.',
+      'Do I need to finish the foundations first?':'هل لازم أنهي الأساسيات أولاً؟',
+      'Yes. Programming, data structures, Git and Linux are Stage 1 of every specialization.':'نعم، البرمجة وهياكل البيانات وGit وLinux هي المرحلة الأولى لكل تخصص.',
+      'Are the courses free?':'هل الكورسات مجانية؟',
+      'All course links open free YouTube searches in English and Arabic. Official certificates may have exam fees.':'كل روابط الكورسات مجانية على يوتيوب بالإنجليزي والعربي، وبعض الشهادات الرسمية لها رسوم امتحان.',
+      'CS Path • Free YouTube roadmaps & official certificate links':'CS Path • خرائط طريق مجانية وروابط شهادات رسمية',
+      'Gemini AI Mentor':'مرشد Gemini الذكي','Google AI Studio API Key':'مفتاح Google AI Studio API',
+      'Gemini Model':'الموديل','Save & Test Key':'حفظ وفحص المفتاح','Get API Key ↗️':'احصل على مفتاح ↗️'
+    };
+
+    let lang = localStorage.getItem('cs-lang') || 'en';
+    let theme = localStorage.getItem('cs-theme') || 'dark';
+    let cur = TRACKS.find(x => x.id === localStorage.getItem('cs-track')) || TRACKS[0];
+    let flt = 0, qStep = 0, qRes = null, history = [];
+
+    const t = k => lang === 'ar' ? (AR[k] || k) : k;
+    const loc = p => Array.isArray(p) ? (lang === 'ar' ? p[1] : p[0]) : p;
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+    /* 1. Quiz */
+    const QUIZ = [
+      { q:['What do you enjoy building?','إيه أكتر حاجة تحب تبنيها؟'], o:[
+        { l:['Websites or Mobile Apps','مواقع ويب أو تطبيقات موبايل'], n:1 },
+        { l:['AI Models or Data Dashboards','ذكاء اصطناعي أو تحليل بيانات'], n:2 },
+        { l:['Cybersecurity or Cloud Servers','أمن سيبراني أو سيرفرات وسحابة'], n:3 },
+        { l:['Games or Smart Hardware','ألعاب أو هاردوير وإنترنت الأشياء'], n:4 }
+      ]},
+      { q:['Web browsers or phones?','الويب ولا الموبايل؟'], o:[{ l:['Websites (Web Dev)','تطوير الويب'], id:'web' },{ l:['Phone Apps (Mobile)','تطبيقات الموبايل'], id:'mob' }] },
+      { q:['Math/ML or Business SQL?','نماذج ذكاء اصطناعي ولا تحليل بيانات؟'], o:[{ l:['AI & Deep Learning','الذكاء الاصطناعي'], id:'ai' },{ l:['Data Science & BI','علم البيانات'], id:'data' }] },
+      { q:['Hacking/Defense or Cloud/DevOps?','اختبار الاختراق ولا السحابة والسيرفرات؟'], o:[{ l:['Cybersecurity','الأمن السيبراني'], id:'sec' },{ l:['Networks & Cloud','الشبكات والـ Cloud'], id:'cloud' }] },
+      { q:['Game engines or Microcontrollers?','محركات الألعاب ولا المتحكمات والهاردوير؟'], o:[{ l:['Game Development','تطوير الألعاب'], id:'game' },{ l:['Embedded & IoT','الأنظمة المدمجة وIoT'], id:'emb' }] }
+    ];
+
+    function drawQuiz() {
+      const box = document.getElementById('quizBox');
+      box.replaceChildren();
+      box.append(el('div','quiz-top').appendChild(el('span',0,lang==='ar'?'✦ بوصلة التخصص':'✦ QUICK TRACK MATCHER')).parentNode);
+      if (qRes) {
+        const s = TRACKS.find(x => x.id === qRes);
+        box.append(el('div','quiz-q',(lang==='ar'?'الأنسب لك: ':'Best match: ')+loc(s.n)));
+        const row = el('div',''); row.style.display='flex'; row.style.gap='.5rem';
+        const b1 = el('button','btn-primary',lang==='ar'?'افتح المسار ↓':'Open Track ↓');
+        b1.style.padding='.5rem .9rem'; b1.style.fontSize='.82rem';
+        b1.onclick = () => { flt=0; drawFilters(); drawChips(); show(s); document.getElementById('explore').scrollIntoView({behavior:'smooth'}); };
+        const b2 = el('button','pill-btn',lang==='ar'?'إعادة':'Reset');
+        b2.onclick = () => { qStep=0; qRes=null; drawQuiz(); };
+        row.append(b1,b2); box.append(row);
+        return;
+      }
+      const st = QUIZ[qStep];
+      box.append(el('div','quiz-q',loc(st.q)));
+      const opts = el('div','quiz-opts');
+      st.o.forEach(o => {
+        const b = el('button','quiz-opt'); b.type='button';
+        b.append(el('span',0,loc(o.l)), el('span',0,lang==='ar'?'←':'→'));
+        b.onclick = () => { if (o.id) qRes=o.id; else qStep=o.n; drawQuiz(); };
+        opts.append(b);
+      });
+      box.append(opts);
+    }
+
+    /* 2. Filters & Single 8-Track Grid */
+    function drawFilters() {
+      const f = document.getElementById('filters'); f.replaceChildren();
+      [[0,['All','الكل']],[1,LV[0]],[2,LV[1]],[3,LV[2]]].forEach(([v,lbl]) => {
+        const b = el('button','flt'+(flt===v?' on':''),loc(lbl)); b.type='button';
+        b.onclick = () => { flt=v; drawFilters(); drawChips(); };
+        f.append(b);
+      });
+    }
+
+    function drawChips() {
+      const g = document.getElementById('chips'); g.replaceChildren();
+      (flt===0 ? TRACKS : TRACKS.filter(x=>x.lv===flt)).forEach(s => {
+        const b = el('button','chip'); b.type='button'; b.dataset.id=s.id;
+        b.style.setProperty('--tc', TC[s.id]);
+        b.setAttribute('aria-pressed', String(cur.id===s.id));
+        const top = el('div','chip-top');
+        top.append(el('span','chip-ico',s.ico), el('span','chip-lv',loc(LV[s.lv-1])));
+        b.append(top, el('h3',0,loc(s.n)), el('p',0,loc(s.d)));
+        b.onclick = () => show(s);
+        g.append(b);
+      });
+    }
+
+    /* 3. Roadmap */
+    function show(s) {
+      cur = s;
+      document.documentElement.style.setProperty('--c', TC[s.id]);
+      document.getElementById('aiCtx').textContent = loc(s.n);
+      localStorage.setItem('cs-track', s.id);
+      document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.id===s.id)));
+
+      const road = document.getElementById('road'); road.replaceChildren();
+      const key = 'cs-p-' + s.id;
+      let dn = []; try { dn = JSON.parse(localStorage.getItem(key)||'[]'); } catch(e){}
+
+      const stages = [
+        { t:loc(COMMON.t), d:loc(COMMON.d), k:COMMON.k.map(x=>[loc(x),x[2]]) },
+        ...s.st.map(x=>({ t:lang==='ar'?x[1]:x[0], d:lang==='ar'?x[3]:x[2], k:x[4].map(z=>[lang==='ar'?z[1]:z[0],z[2]]) }))
+      ];
+
+      const head = el('div','road-head');
+      const info = el('div'); info.append(el('h2',0,loc(s.n)), el('p',0,loc(s.d)));
+      const prog = el('div','prog');
+      const pTop = el('div','prog-top'), rnk = el('span'), pct = el('span'); pTop.append(rnk, pct);
+      const bar = el('div','pbar'), fill = el('i'); bar.append(fill);
+      const pFoot = el('div','prog-foot'), cnt = el('span'), rst = el('button','flt',lang==='ar'?'إعادة':'Reset');
+      rst.style.padding='.12rem .45rem'; rst.style.fontSize='.7rem';
+      pFoot.append(cnt, rst); prog.append(pTop, bar, pFoot);
+      head.append(info, prog); road.append(head);
+
+      const meta = el('div','meta-strip');
+      [[lang==='ar'?'الأدوات':'Tools', s.tools.join(' • ')],
+       [lang==='ar'?'الوظائف':'Careers', s.careers.join(' • ')],
+       [lang==='ar'?'مشاريع مقترحة':'Projects', loc(s.proj)]].forEach(([k,v]) => {
+        const mb = el('div','meta-box'); mb.append(el('b',0,k), el('span',0,v)); meta.append(mb);
+      });
+      road.append(meta);
+
+      const upd = () => {
+        const p = Math.round(dn.length/stages.length*100);
+        fill.style.width = p+'%'; pct.textContent = p+'%';
+        rnk.textContent = p===100?(lang==='ar'?'جاهز للعمل 🏆':'Job Ready 🏆'):p>=50?(lang==='ar'?'متقدم 🚀':'Builder 🚀'):(lang==='ar'?'البداية 🌱':'Explorer 🌱');
+        cnt.textContent = `${dn.length}/${stages.length} ` + (lang==='ar'?'مراحل':'stages');
+      };
+
+      const ol = el('ol','steps');
+      stages.forEach((st,i) => {
+        const li = el('li','step'+(dn.includes(i)?' done':''));
+        li.append(el('div','step-n',String(i+1)));
+        const top = el('div','step-top');
+        top.append(el('h3',0,st.t));
+        const lb = el('label','chk'), cb = el('input'); cb.type='checkbox'; cb.checked=dn.includes(i);
+        cb.onchange = () => {
+          dn = dn.filter(x=>x!==i); if(cb.checked) dn.push(i);
+          li.classList.toggle('done', cb.checked);
+          localStorage.setItem(key, JSON.stringify(dn)); upd();
+        };
+        lb.append(cb, el('span',0,lang==='ar'?'تم':'Done')); top.append(lb);
+        li.append(top, el('p','step-d',st.d));
+        st.k.forEach(([label,q]) => {
+          const tp = el('div','topic'); tp.append(el('b',0,label));
+          const yw = el('div','yt-wrap');
+          const a1 = el('a','yt','YouTube EN'); a1.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q); a1.target='_blank'; a1.rel='noopener';
+          const a2 = el('a','yt','YouTube AR'); a2.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q+' شرح بالعربي'); a2.target='_blank'; a2.rel='noopener';
+          yw.append(a1,a2); tp.append(yw); li.append(tp);
+        });
+        ol.append(li);
+      });
+      rst.onclick = () => { dn=[]; localStorage.removeItem(key); ol.querySelectorAll('.step').forEach(x=>{x.classList.remove('done');x.querySelector('input').checked=false;}); upd(); };
+      upd(); road.append(ol);
+
+      const certs = el('div','certs');
+      s.c.forEach(c => {
+        const a = el('a','cert'); a.href=c[2]; a.target='_blank'; a.rel='noopener';
+        a.append(el('div').appendChild(el('b',0,c[0])).parentNode, el('small',0,c[1]), el('span',0,(lang==='ar'?'الموقع الرسمي ↗️':'Official site ↗️')));
+        certs.append(a);
+      });
+      road.append(certs);
+      drawAiChips();
+    }
+
+    /* 4. Gemini Chatbot (Auto-detect + Multi-model Fallback) */
+    const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash-lite'];
+
+    function addMsg(role, txt) {
+      const box = document.getElementById('aiMsgs');
+      const d = el('div','msg '+role);
+      d.innerHTML = txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>');
+      box.append(d); box.scrollTop = box.scrollHeight;
+      return d;
+    }
+
+    function drawAiChips() {
+      const w = document.getElementById('aiChips'); w.replaceChildren();
+      const qs = lang==='ar'
+        ? [`خطة مذاكرة لـ ${loc(cur.n)}`, 'إيه أول شهادة أبدأ بيها؟', 'فكرة مشروع مبتدئ']
+        : [`Study plan for ${loc(cur.n)}`, 'First certificate?', 'Beginner project idea'];
+      qs.forEach(q => {
+        const b = el('button','ai-chip',q); b.type='button'; b.onclick = () => askGemini(q); w.append(b);
+      });
+    }
+
+    function resetChat() {
+      history = [];
+      document.getElementById('aiMsgs').replaceChildren();
+      addMsg('bot', lang==='ar'
+        ? `أهلاً بك! أنا مرشد **Gemini AI**.\nأنت تتصفح الآن **${loc(cur.n)}**. اضغط على ⚙ لوضع مفتاح Google AI Studio المجاني أو اسألني الآن!`
+        : `Hi! I'm your **Gemini AI** mentor.\nViewing **${loc(cur.n)}**. Click ⚙ to add your free Google AI Studio key or ask me now!`);
+    }
+
+    async function callModel(model, apiKey, sys, contents) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(`${model}: ${data.error?.message || res.status}`);
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
+
+    async function askGemini(raw) {
+      const txt = raw.trim(); if (!txt) return;
+      document.getElementById('aiIn').value = '';
+      addMsg('user', txt);
+
+      const apiKey = (localStorage.getItem('cs-gkey') || '').trim();
+      const chosen = localStorage.getItem('cs-gmodel') || 'auto';
+
+      if (!apiKey) {
+        addMsg('bot', lang==='ar'
+          ? `أنت تتصفح مسار **${loc(cur.n)}** (الأدوات: \`${cur.tools.join(', ')}\`).\n\n🔑 لتشغيل **Gemini AI**، اضغط على زر الترس **⚙** بالأعلى والصق مفتاح Google AI Studio المجاني.`
+          : `You are viewing **${loc(cur.n)}** (Tools: \`${cur.tools.join(', ')}\`).\n\n🔑 To activate **Gemini AI**, click **⚙** above and paste your free Google AI Studio key.`);
+        return;
+      }
+
+      const btn = document.getElementById('aiSend'); btn.disabled = true;
+      const bubble = addMsg('bot', lang==='ar' ? 'جاري التفكير...' : 'Thinking...');
+      const sys = `You are a concise CS Path mentor. Reply in ${lang==='ar'?'Arabic':'English'}. Current track: ${cur.n[0]}. Tools: ${cur.tools.join(', ')}. Stages: Foundations, ${cur.st.map(x=>x[0]).join(', ')}. Certs: ${cur.c.map(x=>x[0]).join(', ')}.`;
+      history.push({ role: 'user', parts: [{ text: txt }] });
+
+      const tryList = chosen === 'auto' ? FALLBACK_MODELS : [chosen, ...FALLBACK_MODELS.filter(m => m !== chosen)];
+      let reply = null, lastErr = '';
+
+      for (const m of tryList) {
+        try {
+          reply = await callModel(m, apiKey, sys, history.slice(-8));
+          if (reply) break;
+        } catch (e) {
+          lastErr = e.message;
+        }
+      }
+
+      if (reply) {
+        history.push({ role: 'model', parts: [{ text: reply }] });
+        bubble.innerHTML = reply.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>');
+      } else {
+        history.pop();
+        bubble.textContent = (lang==='ar' ? '⚠️ خطأ في الاتصال: ' : '⚠️ API Error: ') + lastErr;
+      }
+      btn.disabled = false;
+      const box = document.getElementById('aiMsgs'); box.scrollTop = box.scrollHeight;
+    }
+
+    async function testAndSaveKey() {
+      const k = document.getElementById('keyIn').value.trim();
+      const m = document.getElementById('modelIn').value;
+      const st = document.getElementById('keyStatus');
+      localStorage.setItem('cs-gkey', k);
+      localStorage.setItem('cs-gmodel', m);
+      if (!k) { st.textContent = lang==='ar' ? 'أدخل المفتاح أولاً.' : 'Please enter a key first.'; return; }
+
+      st.textContent = lang==='ar' ? 'جاري فحص المفتاح...' : 'Testing key...';
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(k)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || res.status);
+        const usable = (data.models || [])
+          .filter(x => (x.supportedGenerationMethods || []).includes('generateContent') && x.name.includes('gemini'))
+          .map(x => x.name.replace('models/', ''))
+          .filter(n => !n.includes('tts') && !n.includes('image'));
+        const sel = document.getElementById('modelIn');
+        sel.innerHTML = '<option value="auto">Auto (Best available)</option>';
+        usable.slice(0, 12).forEach(n => {
+          const op = el('option', 0, n); op.value = n; sel.append(op);
+        });
+        st.textContent = (lang==='ar' ? '✅ شغال! تم جلب الموديلات المتاحة لحسابك: ' : '✅ Connected! Available models loaded: ') + usable.length;
+      } catch (e) {
+        st.textContent = '❌ ' + e.message;
+      }
+    }
+
+    function applyLang() {
+      const d = document.documentElement;
+      d.lang = lang; d.dir = lang==='ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = lang==='ar' ? 'EN' : 'العربية';
+      document.querySelectorAll('[data-t]').forEach(n => n.textContent = t(n.dataset.t));
+      document.getElementById('aiIn').placeholder = lang==='ar' ? 'اسأل عن هذا المسار...' : 'Ask about this track...';
+      drawQuiz(); drawFilters(); drawChips(); show(cur); resetChat();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeBtn').textContent = theme==='dark' ? '☀' : '☾';
+    }
+
+    // Init
+    applyTheme();
+    document.getElementById('keyIn').value = localStorage.getItem('cs-gkey') || '';
+    document.getElementById('modelIn').value = localStorage.getItem('cs-gmodel') || 'auto';
+    applyLang();
+
+    document.getElementById('langBtn').onclick = () => { lang = lang==='en'?'ar':'en'; localStorage.setItem('cs-lang',lang); applyLang(); };
+    document.getElementById('themeBtn').onclick = () => { theme = theme==='dark'?'light':'dark'; localStorage.setItem('cs-theme',theme); applyTheme(); };
+    document.getElementById('aiFab').onclick = () => document.getElementById('aiPanel').classList.toggle('open');
+    document.getElementById('aiClsBtn').onclick = () => document.getElementById('aiPanel').classList.remove('open');
+    document.getElementById('aiClrBtn').onclick = resetChat;
+    document.getElementById('aiCfgBtn').onclick = () => document.getElementById('aiCfg').classList.toggle('open');
+    document.getElementById('saveKeyBtn').onclick = testAndSaveKey;
+    document.getElementById('aiForm').onsubmit = e => { e.preventDefault(); askGemini(document.getElementById('aiIn').value); };
+  </script>
+</body>
+</html>

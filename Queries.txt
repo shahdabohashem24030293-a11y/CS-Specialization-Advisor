@@ -1,0 +1,52 @@
+# CAMPUS MIND - DL Queries
+
+Reasoner: HermiT
+Query type: DL Query - Instances
+Ontology file: CS_Specialization_Advisor_Final.owl
+
+## Query 1: AI Recommendation
+Query:
+AIRecommendedStudent and Student
+
+Expected result:
+Student1 (when Student1 has interest AI)
+
+Meaning:
+Finds students who are recommended for Artificial Intelligence based on their interests.
+
+## Query 2: Data Science Recommendation
+Query:
+DataScienceRecommendedStudent and Student
+
+Expected result:
+Student1 when the interest is DataAnalysis.
+No result after Student1's interest is changed to AI.
+
+Meaning:
+Checks whether any student is recommended for Data Science based on their interests.
+
+## Query 3: Cyber Security Recommendation
+Query:
+CyberSecurityRecommendedStudent and Student
+
+Expected result:
+Students whose interest is NetworkSecurity.
+
+Meaning:
+Finds students who are recommended for Cyber Security.
+
+## Query 4: Software Engineering Recommendation
+Query:
+SoftwareEngineeringRecommendedStudent and Student
+
+Expected result:
+Students whose interest is SoftwareDevelopment.
+
+Meaning:
+Finds students who are recommended for Software Engineering.
+
+## Demo steps (change one fact)
+1. Start HermiT and run Query 2 with Student1 hasInterest DataAnalysis. Student1 is returned.
+2. Change Student1 hasInterest to AI.
+3. Synchronize the reasoner (Reasoner > Synchronize reasoner) and run Query 1: Student1 is returned.
+4. Run Query 2 again: no result.

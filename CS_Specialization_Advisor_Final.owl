@@ -1,0 +1,351 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18/"
+     xml:base="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:untitled-ontology-18="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#hasInterest -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#hasInterest">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Interest"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#hasSkill -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#hasSkill">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skill"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#recommendedSpecialization -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#recommendedSpecialization">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Specialization"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#interestLevel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#interestLevel">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skillLevel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skillLevel">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#studentName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#studentName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AI -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AI">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Interest"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AIRecommendedStudent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AIRecommendedStudent">
+        <owl:equivalentClass>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#hasInterest"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AI"/>
+            </owl:Restriction>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AnalyticalThinking -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AnalyticalThinking">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skill"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#ArtificialIntelligence -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#ArtificialIntelligence">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Specialization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Communication -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Communication">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skill"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#CyberSecurity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#CyberSecurity">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Specialization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#CyberSecurityRecommendedStudent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#CyberSecurityRecommendedStudent">
+        <owl:equivalentClass>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#hasInterest"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#NetworkSecurity"/>
+            </owl:Restriction>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataAnalysis -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataAnalysis">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Interest"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataScience -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataScience">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Specialization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataScienceRecommendedStudent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataScienceRecommendedStudent">
+        <owl:equivalentClass>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#hasInterest"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataAnalysis"/>
+            </owl:Restriction>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Interest -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Interest"/>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Mathematics -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Mathematics">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skill"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#NetworkSecurity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#NetworkSecurity">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Interest"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#ProblemSolving -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#ProblemSolving">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skill"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Programming -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Programming">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skill"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#SoftwareDevelopment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#SoftwareDevelopment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Interest"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#SoftwareEngineering -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#SoftwareEngineering">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Specialization"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#SoftwareEngineeringRecommendedStudent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#SoftwareEngineeringRecommendedStudent">
+        <owl:equivalentClass>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#hasInterest"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#SoftwareDevelopment"/>
+            </owl:Restriction>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Specialization -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Specialization"/>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#WebDevelopment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#WebDevelopment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Interest"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skill -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#skill"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AI1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AI1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AI"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AI_Specialization -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AI_Specialization">
+        <rdf:type rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#ArtificialIntelligence"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataAnalysis1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataAnalysis1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#DataAnalysis"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Programming1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Programming1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Programming"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Student"/>
+        <untitled-ontology-18:hasInterest rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#AI1"/>
+        <untitled-ontology-18:hasSkill rdf:resource="http://www.semanticweb.org/shahd/ontologies/2026/11/untitled-ontology-18#Programming1"/>
+        <untitled-ontology-18:interestLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5</untitled-ontology-18:interestLevel>
+        <untitled-ontology-18:skillLevel>Intermediate</untitled-ontology-18:skillLevel>
+        <untitled-ontology-18:studentName>Ahmed</untitled-ontology-18:studentName>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
